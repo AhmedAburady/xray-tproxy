@@ -1,0 +1,1 @@
+All configurations in this project is to be deployed or implemented on other servers. NOT THIS ENVIRONMENT

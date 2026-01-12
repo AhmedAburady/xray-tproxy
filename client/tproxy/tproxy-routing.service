@@ -1,0 +1,17 @@
+# systemd service for TPROXY policy routing
+# Copy to: /etc/systemd/system/tproxy-routing.service
+# Then run: systemctl daemon-reload && systemctl enable tproxy-routing
+
+[Unit]
+Description=Setup tproxy policy routing
+Before=xray.service
+After=network.target nftables.service
+
+[Service]
+Type=oneshot
+ExecStart=-/sbin/ip rule add fwmark 1 table 100
+ExecStart=-/sbin/ip route add local 0.0.0.0/0 dev lo table 100
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
